@@ -1,0 +1,45 @@
+# ==============================================================================
+# MOTOR TEST DATASET
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# METADATA
+# input motor name, motor kv, propeller name and test altitude (default to zero).
+# [name, kv, propeller] will be used as unique hash key
+# ------------------------------------------------------------------------------
+
+metadata:
+  name: "T-MOTOR MN1010"              # Motor model / identification (All caps for consistency and key hash)
+  kv: 135                             # Motor KV
+  propeller: "G30*10.5"               # Propeller size/model used during test (All caps for consistency and key hash)
+  test_altitude_m: 0.0                # Baseline test altitude AMSL in meters (default 0m)
+
+# ------------------------------------------------------------------------------
+# UNIT DEFINITIONS
+# declare the units used in the raw data block below.
+# ------------------------------------------------------------------------------
+units:
+  throttle: "%"       # Allowed: "%" (0-100) or "ratio" (0.0-1.0)
+  voltage: "V"        # Allowed: "V"
+  thrust: "g"         # Allowed: "g", "kg", "N"
+  torque: "N*m"       # Allowed: "N*m", "mN*m"
+  current: "A"        # Allowed: "A"
+  rpm: "rpm"          # Allowed: "rpm"
+  power: "W"          # Allowed: "W, kW"
+  efficiency: "g/W"   # Allowed: "g/W", "N/W"
+
+# ------------------------------------------------------------------------------
+# RAW TEST DATA
+# store values as column lists (comma separated). arrays should contain only numbers. size of each array should be same.
+# no empty arrays allowed (except for torque and efficiency)
+# ------------------------------------------------------------------------------
+data:
+  throttle: []
+  voltage: []
+  thrust: []
+  torque: []          # Leave as [] if missing from manufacturer sheet
+  current: []
+  rpm: []
+  power: []
+  efficiency: []      # Leave as [] if missing (thrust (g) / power (W))
+  min_r_square: 0.99

@@ -1,0 +1,26 @@
+metadata:
+  name: "FUKUTA FT-605"
+  kv: 210
+  propeller: "V22*7.4"
+  test_altitude_m: 0.0
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  torque: "N*m"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [30, 40, 50, 60, 70, 80, 90, 100]
+  voltage: [48.0, 47.9, 47.8, 47.8, 47.7, 47.5, 47.3, 47.1]
+  thrust: [1635, 2758, 4519, 6065, 7838, 9762, 11846, 14265]
+  torque: []
+  current: [3.3, 6.5, 12.8, 19.7, 28.7, 40.2, 54.9, 75.9]
+  rpm: [2557, 3300, 4191, 4824, 5452, 6057, 6645, 7236]
+  power: [159, 313, 614, 939, 1368, 1912, 2599, 3571]
+  efficiency: [10.3, 8.8, 7.4, 6.5, 5.7, 5.1, 4.6, 4.0]
+  min_r_square: 0.98

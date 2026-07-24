@@ -1,0 +1,26 @@
+metadata:
+  name: "Xoar TA8225"
+  kv: 120
+  propeller: "Xoar PJP-T-L29x9.5"
+  test_altitude_m: 0.0
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  torque: "N*m"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [30, 40, 50, 60, 70, 80, 90]
+  voltage: [50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+  thrust: [3660, 5570, 7800, 10550, 13300, 17300, 21350]
+  torque: []
+  current: [7.4, 13.3, 21.1, 34.1, 48.3, 69.8, 97.5]
+  rpm: [2066, 2530, 2993, 3497, 3900, 4363, 4870]
+  power: [370.0, 665.0, 1055.0, 1705.0, 2415.0, 3490.0, 4875.0]
+  efficiency: [9.89, 8.38, 7.39, 6.19, 5.51, 4.96, 4.38]
+  min_r_square: 0.98

@@ -1,0 +1,26 @@
+metadata:
+  name: "FUKUTA FT-10"
+  kv: 160
+  propeller: "G30*10.5"
+  test_altitude_m: 0.0
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  torque: "N*m"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [30, 40, 50, 60, 70, 80, 90, 100]
+  voltage: [48.2, 48.1, 47.9, 47.7, 47.5, 47.2, 46.7, 46.2]
+  thrust: [3630, 6200, 9693, 13264, 16763, 20758, 25222, 30191]
+  torque: []
+  current: [8.4, 16.6, 30.4, 47.7, 67.4, 93.3, 126.8, 170.2]
+  rpm: [2048, 2666, 3312, 3845, 4290, 4738, 5190, 5629]
+  power: [403, 797, 1460, 2274, 3200, 4402, 5926, 7859]
+  efficiency: [9.0, 7.8, 6.6, 5.8, 5.2, 4.7, 4.3, 3.8]
+  min_r_square: 0.98
