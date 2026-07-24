@@ -1,0 +1,63 @@
+# ==========================================
+# Operating System Files
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ==========================================
+# Common IDEs and Text Editors
+# ==========================================
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*~
+
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ==========================================
+# Log Files and Diagnostics
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# Runtime and Package Manager Dependencies
+# ==========================================
+node_modules/
+jspm_packages/
+web_modules/
+.npm/
+.yarn/
+vendor/
+venv/
+.venv/
+env/
+
+# ==========================================
+# Build Artifacts and Output Directories
+# ==========================================
+dist/
+build/
+out/
+bin/
+obj/
+target/
+.next/
+.nuxt/
