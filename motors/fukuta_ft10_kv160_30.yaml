@@ -3,6 +3,7 @@ metadata:
   kv: 160
   propeller: "G30*10.5"
   test_altitude_m: 0.0
+  weight: 864
 
 units:
   throttle: "%"

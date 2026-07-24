@@ -3,6 +3,7 @@ metadata:
   kv: 135                             # Motor KV
   propeller: "G30*10.5"               # Propeller size/model used during test (All caps for consistency and key hash)
   test_altitude_m: 0.0                # Baseline test altitude AMSL in meters (default 0m)
+  weight: 645
 
 units:
   throttle: "%"

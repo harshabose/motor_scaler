@@ -79,6 +79,7 @@ class MotorParser:
         motor = Motor(
             name=str(meta.get("name")),
             kv=int(meta.get("kv")),
+            weight=float(meta.get("weight", 0.0)),
             propeller=str(meta.get("propeller")),
             altitude=float(meta.get("test_altitude_m", 0.0)),
             throttle=throttle,

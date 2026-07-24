@@ -36,6 +36,7 @@ class RunResult:
 class Motor:
     name: str
     kv: int
+    weight: float
     propeller: str
     altitude: float
     voltage: List[float]
@@ -143,8 +144,6 @@ def prune_non_linear_points(motor: Motor, min_r_square: float = 0.99):
                 power=copy.power,
                 efficiency=copy.efficiency,
             )
-
-        print("pruning non linear data")
 
         copy.voltage.pop()
         copy.throttle.pop()

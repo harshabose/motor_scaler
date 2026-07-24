@@ -3,6 +3,7 @@ metadata:
   kv: 120
   propeller: "Xoar PJP-T-L28x8"
   test_altitude_m: 0.0
+  weight: 788
 
 units:
   throttle: "%"

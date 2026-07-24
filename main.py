@@ -10,19 +10,18 @@ def main():
 
 def run_motors(all_motors: AllMotors, voltage: float, altitude: float, req_thrust: float):
     """Prints a comparison table of motor performance at a given altitude, voltage, and target thrust."""
-    print(f"\n{'=' * 100}")
-    print(
-        f" HOVER SWEEP RESULTS | Altitude: {altitude:.0f}m | Voltage:"
-        f" {voltage:.1f}V | Target Thrust: {req_thrust:.0f}g"
-    )
-    print(f"{'=' * 100}")
-
     header = (
-        f"{'Motor Name':<22} | {'KV':<5} | {'Propeller':<12} | {'Throttle':<10}"
+        f"{'Motor Name':<22} | {'KV':<5} | {'Weight':<8} | {'Propeller':<20} | {'Throttle':<10}"
         f" | {'Current':<9} | {'Power':<9} | {'RPM':<7} | {'Eff (g/W)':<9}"
     )
+    print(f"\n{'=' * len(header)}")
+    print(
+        f" HOVER SWEEP RESULTS | Altitude: {altitude:.0f}m | Voltage:"
+        f" {voltage:.1f}V | Target Thrust: {req_thrust:.0f}g\n\n"
+    )
+    print(f"{'#' * len(header)}")
     print(header)
-    print("-" * len(header))
+    print("#" * len(header))
 
     for (name, kv, propeller), motor in all_motors.items():
         try:
@@ -36,7 +35,7 @@ def run_motors(all_motors: AllMotors, voltage: float, altitude: float, req_thrus
             )
 
             print(
-                f"{name:<22} | {kv:<5} | {propeller:<12} | {throttle_str:<10} |"
+                f"{name:<22} | {kv:<5} | {motor.weight:<8} | {propeller:<20} | {throttle_str:<10} |"
                 f" {res.current:<8.2f}A | {res.power:<8.1f}W | {res.rpm:<7.0f} |"
                 f" {eff:<9.2f}"
             )
@@ -47,7 +46,7 @@ def run_motors(all_motors: AllMotors, voltage: float, altitude: float, req_thrus
                 f" {err_msg}...]"
             )
 
-        print(f"{'=' * 100}\n")
+        print(f"{'=' * len(header)}")
 
 
 if __name__ == "__main__":

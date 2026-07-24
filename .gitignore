@@ -13,6 +13,7 @@ Thumbs.db
 # Common IDEs and Text Editors
 # ==========================================
 .idea/
+/.idea/
 .vscode/
 *.suo
 *.ntvs*
