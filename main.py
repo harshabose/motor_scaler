@@ -1,6 +1,4 @@
-from data import RunResult
 from parser import MotorParser, AllMotors
-
 
 def main():
     parser: MotorParser = MotorParser()
