@@ -1,0 +1,25 @@
+metadata:
+  name: "ePropelled APM100"
+  kv: 96
+  propeller: "27.5 x 8.9"
+  test_altitude_m: 0.0
+  weight: 525
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [30, 40, 50, 60, 70, 80, 90, 100]
+  voltage: [60.0, 60.0, 60.0, 59.9, 59.8, 59.8, 59.8, 59.7]
+  thrust: [1830, 2500, 3360, 4540, 5610, 7010, 8290, 9630]
+  current: [2.4, 3.8, 5.9, 9.0, 12.6, 17.4, 22.9, 29.9]
+  rpm: [1714, 2078, 2475, 2848, 3218, 3583, 3916, 4235]
+  power: [144, 228, 357, 539, 754, 1040, 1369, 1786]
+  efficiency: [12.8, 11.0, 9.4, 8.4, 7.4, 6.7, 6.0, 5.4]
+  min_r_square: 0.98

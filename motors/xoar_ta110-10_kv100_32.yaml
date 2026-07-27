@@ -1,0 +1,25 @@
+metadata:
+  name: "Xoar TA110-10"
+  kv: 100
+  propeller: "PJP-T-L 32X12"
+  test_altitude_m: 0.0
+  weight: 738
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [30, 40, 50, 60, 70, 80, 90]
+  voltage: [50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0]
+  thrust: [2610, 4100, 6190, 8800, 11430, 13640, 15600]
+  current: [4.3, 8.0, 14.1, 24.6, 36.6, 49.0, 63.0]
+  rpm: [1508, 1882, 2270, 2720, 3102, 3390, 3606]
+  power: [215.0, 400.0, 705.0, 1230.0, 1830.0, 2450.0, 3150.0]
+  efficiency: [12.14, 10.25, 8.78, 7.15, 6.25, 5.57, 4.95]
+  min_r_square: 0.98

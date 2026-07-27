@@ -1,4 +1,5 @@
 import math
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from typing import List, Tuple
 from misc.isa import ISA
@@ -58,16 +59,24 @@ class Motor:
     def run(self, voltage: float, altitude: float, req_thrust: float) -> RunResult: # voltage in volts; altitude in m, req_thrust in g;
         if req_thrust <= 0:
             raise ValueError("required thrust cannot be less than zero")
-        scale_motr: "Motor" = self.scale_voltage(voltage)
         scaled_motor: "Motor" = self.scale_voltage(voltage).scale_altitude(altitude)
 
         throttle_vs_thrust: LinearExtrapolation = LinearExtrapolation(scaled_motor.thrust, scaled_motor.throttle, self.min_r_square)
-        rpm_square_vs_thrust: LinearExtrapolation = LinearExtrapolation(scaled_motor.thrust, [rpm * rpm for rpm in scaled_motor.rpm], self.min_r_square)
-        power_vs_rpm_cubed: LinearExtrapolation = LinearExtrapolation([rpm * rpm * rpm for rpm in scaled_motor.rpm], scaled_motor.power, self.min_r_square)
+        power_vs_thrust: LinearExtrapolation = LinearExtrapolation([t**1.5 for t in scaled_motor.thrust], scaled_motor.power, self.min_r_square)
 
         throttle: float = throttle_vs_thrust.y(req_thrust)
-        rpm: float = math.sqrt(max(0.0, rpm_square_vs_thrust.y(req_thrust)))
-        power: float = power_vs_rpm_cubed.y(rpm * rpm * rpm)
+        power: float = power_vs_thrust.y(req_thrust ** 1.5)
+
+        has_rpm = any(r > 0 for r in scaled_motor.rpm)
+        if has_rpm:
+            rpm_square_vs_thrust = LinearExtrapolation(
+                scaled_motor.thrust,
+                [r * r for r in scaled_motor.rpm],
+                self.min_r_square,
+            )
+            rpm: float = math.sqrt(max(0.0, rpm_square_vs_thrust.y(req_thrust)))
+        else:
+            rpm = 0.0
 
         return RunResult(
             voltage=voltage,
@@ -121,17 +130,15 @@ class Motor:
         )
 
 def prune_non_linear_points(motor: Motor, min_r_square: float = 0.99):
-    copy: Motor = motor
+    copy: Motor = deepcopy(motor)
 
     while len(copy.throttle) > 2:
         r_square_throttle_vs_thrust: float = LinearExtrapolation.calc_r_square(x=copy.thrust, y=copy.throttle).r_square
-        r_square_rpm_square_vs_thrust: float = LinearExtrapolation.calc_r_square(x=copy.thrust, y=[rpm * rpm for rpm in copy.rpm]).r_square
-        r_square_power_vs_rpm_cubed: float = LinearExtrapolation.calc_r_square(x=[rpm * rpm * rpm for rpm in copy.rpm], y=copy.power).r_square
+        r_square_power_vs_thrust: float = LinearExtrapolation.calc_r_square(x=[t**1.5 for t in copy.thrust], y=copy.power).r_square
 
         if (
             r_square_throttle_vs_thrust >= min_r_square and
-            r_square_rpm_square_vs_thrust >= min_r_square and
-            r_square_power_vs_rpm_cubed >= min_r_square
+            r_square_power_vs_thrust >= min_r_square
         ):
             return replace(
                 motor,

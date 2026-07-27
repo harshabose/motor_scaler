@@ -1,12 +1,24 @@
 from data import Motor
-from data import used_units, throttle_units, voltage_units, thrust_units, torque_units, current_units, rpm_units, power_units, efficiency_units, unit_default_convertor
+from data import (
+    used_units,
+    throttle_units,
+    voltage_units,
+    thrust_units,
+    torque_units,
+    current_units,
+    rpm_units,
+    power_units,
+    efficiency_units,
+    unit_default_convertor,
+)
 from pathlib import Path
 from typing import Union, Dict, Tuple
 import yaml
 
 from data.data import prune_non_linear_points
 
-type AllMotors =  Dict[Tuple[str, int, str], Motor]
+type AllMotors = Dict[Tuple[str, int, str], Motor]
+
 
 class MotorParser:
     def __init__(self, directory: Union[str, Path] = "./motors"):
@@ -32,7 +44,7 @@ class MotorParser:
             efficiency=efficiency_units(units_raw.get("efficiency", "g/W")),
         )
 
-        required_fields = ["throttle", "voltage", "thrust", "current", "rpm", "power"]
+        required_fields = ["throttle", "voltage", "thrust", "current", "power"]
         for field in required_fields:
             if not data.get(field):
                 raise ValueError(
@@ -55,8 +67,15 @@ class MotorParser:
             data["thrust"], file_units.thrust
         )
         current = data["current"]
-        rpm = unit_default_convertor.to_default_rpm(data["rpm"], file_units.rpm)
-        power = unit_default_convertor.to_default_power(data["power"], file_units.power)
+        power = unit_default_convertor.to_default_power(
+            data["power"], file_units.power
+        )
+
+        rpm_raw = data.get("rpm", [])
+        if rpm_raw and len(rpm_raw) == n_samples:
+            rpm = unit_default_convertor.to_default_rpm(rpm_raw, file_units.rpm)
+        else:
+            rpm = [0.0] * n_samples
 
         torque_raw = data.get("torque", [])
         if torque_raw and len(torque_raw) == n_samples:
@@ -91,10 +110,12 @@ class MotorParser:
             power=power,
             efficiency=efficiency,
             user_units=file_units,
-            min_r_square=data.get("min_r_square", 0.99)
+            min_r_square=data.get("min_r_square", 0.99),
         )
 
-        return prune_non_linear_points(motor, float(data.get("min_r_square", 0.99)))
+        return prune_non_linear_points(
+            motor, float(data.get("min_r_square", 0.99))
+        )
 
     def load_all(self) -> AllMotors:
         """loads all YAML motor files from the directory into a registry dictionary."""
