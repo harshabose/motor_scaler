@@ -1,0 +1,27 @@
+metadata:
+  name: "KDE8218XF"
+  kv: 120
+  propeller: "30.5 x 9.7 DUAL-EDN (KDE)"
+  test_altitude_m: 0.0
+  weight: 845
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  torque: "N*m"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [25.0, 37.5, 50.0, 62.5, 75.0, 87.5, 100.0]
+  voltage: [50.4, 50.4, 50.4, 50.4, 50.4, 50.4, 50.4]
+  thrust: [2836, 4899, 7435, 10040, 12723, 15679, 17824]
+  torque: [0.86, 1.58, 2.41, 3.37, 4.34, 5.35, 6.06]
+  current: [4.6, 10.3, 19.2, 31.3, 45.7, 66.9, 88.1]
+  rpm: [1830, 2460, 3030, 3520, 3990, 4410, 4700]
+  power: [233, 518, 965, 1578, 2301, 3374, 4442]
+  efficiency: [12.15, 9.45, 7.70, 6.36, 5.53, 4.65, 4.01]
+  min_r_square: 0.98

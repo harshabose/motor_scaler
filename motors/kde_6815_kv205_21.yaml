@@ -1,0 +1,27 @@
+metadata:
+  name: "KDE6815"
+  kv: 205
+  propeller: "21.5 x 7.3 DUAL-EDN (KDE)"
+  test_altitude_m: 0.0
+  weight: 630
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  torque: "N*m"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [25.0, 37.5, 50.0, 62.5, 75.0, 87.5, 100.0]
+  voltage: [50.4, 50.4, 50.4, 50.4, 50.4, 50.4, 50.4]
+  thrust: [1641, 2995, 4790, 7125, 9309, 11664, 13554]
+  torque: [0.40, 0.72, 1.20, 1.74, 2.35, 3.04, 3.55]
+  current: [3.8, 8.2, 15.6, 26.7, 41.8, 60.3, 80.0]
+  rpm: [2810, 3770, 4780, 5760, 6630, 7400, 7980]
+  power: [191, 413, 786, 1347, 2104, 3039, 4032]
+  efficiency: [8.59, 7.25, 6.09, 5.29, 4.42, 3.84, 3.36]
+  min_r_square: 0.98

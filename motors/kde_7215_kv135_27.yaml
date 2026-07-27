@@ -1,0 +1,27 @@
+metadata:
+  name: "KDE7215"
+  kv: 135
+  propeller: "27.5 x 8.9 DUAL-EDN (KDE)"
+  test_altitude_m: 0.0
+  weight: 640
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  torque: "N*m"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [25.0, 37.5, 50.0, 62.5, 75.0, 87.5, 100.0]
+  voltage: [50.4, 50.4, 50.4, 50.4, 50.4, 50.4, 50.4]
+  thrust: [2153, 3920, 6025, 8091, 10284, 11654, 12718]
+  torque: [0.64, 1.18, 1.85, 2.54, 3.18, 3.65, 4.03]
+  current: [3.5, 8.3, 15.9, 26.6, 39.4, 54.9, 71.9]
+  rpm: [1940, 2660, 3300, 3830, 4300, 4590, 4850]
+  power: [177, 418, 803, 1342, 1986, 2767, 3626]
+  efficiency: [12.17, 9.37, 7.50, 6.03, 5.18, 4.21, 3.51]
+  min_r_square: 0.98
