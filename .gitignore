@@ -12,7 +12,7 @@ Thumbs.db
 # ==========================================
 # Common IDEs and Text Editors
 # ==========================================
-.idea/
+/.idea/
 /.idea/
 .vscode/
 *.suo

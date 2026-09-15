@@ -1,0 +1,46 @@
+# ==============================================================================
+# MOTOR TEST DATASET
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# METADATA
+# input motor name, motor kv, propeller name and test altitude (default to zero).
+# [name, kv, propeller] will be used as unique hash key
+# ------------------------------------------------------------------------------
+
+metadata:
+  name: "VT 8015 - PRO WEBSITE"              # Motor model / identification (All caps for consistency and key hash)
+  kv: 135                             # Motor KV
+  propeller: "T-MOTOR NS 3010"     # Propeller size/model used during test (All caps for consistency and key hash)
+  test_altitude_m: 0
+  weight: 455
+
+# ------------------------------------------------------------------------------
+# UNIT DEFINITIONS
+# declare the units used in the raw data block below.
+# ------------------------------------------------------------------------------
+units:
+  throttle: "%"       # Allowed: "%" (0-100) or "ratio" (0.0-1.0)
+  voltage: "V"        # Allowed: "V"
+  thrust: "g"         # Allowed: "g", "kg", "N"
+  torque: "N*m"       # Allowed: "N*m", "mN*m"
+  current: "A"        # Allowed: "A"
+  rpm: "rpm"          # Allowed: "rpm"
+  power: "W"          # Allowed: "W, kW"
+  efficiency: "g/W"   # Allowed: "g/W", "N/W"
+
+# ------------------------------------------------------------------------------
+# RAW TEST DATA
+# store values as column lists (comma separated). arrays should contain only numbers. size of each array should be same.
+# no empty arrays allowed (except for torque and efficiency)
+# ------------------------------------------------------------------------------
+data:
+  throttle: [30, 40, 50, 60, 70, 80, 90, 95, 100]
+  voltage: [49.9, 49.7, 49.5, 49.2, 48.8, 48.4, 47.9, 47.5, 47.5]
+  thrust: [1296.4, 2528.5, 4146.6, 5777.0, 7385.5, 9236.8, 11085.7, 12704.2, 12654.9]
+  torque: [0.6, 1.0, 1.6, 2.2, 2.7, 3.3, 4.0, 4.5, 4.5]
+  current: [2.3, 5.1, 9.7, 15.7, 22.3, 30.7, 40.9, 49.4, 49.3]
+  rpm: [1428, 1907, 2383, 2781, 3117, 3450, 3748, 3955, 3944]
+  power: [114.8, 253.5, 480.2, 772.4, 1088.2, 1485.9, 1959.1, 2346.5, 2341.8]
+  efficiency: [11.3, 10.0, 8.6, 7.5, 6.8, 6.2, 5.7, 5.4, 5.4]
+  min_r_square: 0.99

@@ -29,7 +29,7 @@ def run_motors(
     for altitude in altitudes:
         n_header = print_altitude_banner(altitude, req_thrust, voltages)
         for (name, kv, propeller), motor in all_motors.items():
-            row = f"{name:<22} | {kv:<5} | {motor.weight:<8} | {propeller:<30}"
+            row = f"{name:<25} | {kv:<5} | {motor.weight:<8} | {propeller:<30}"
             for voltage in voltages:
                 try:
                     res = motor.run(voltage, altitude, req_thrust)
@@ -54,7 +54,7 @@ def run_motors(
 
 def print_altitude_banner(altitude: float, req_thrust: float, voltages: List[float]) -> int:
     base_header = (
-        f"{'Motor Name':<22} | {'KV':<5} | {'Weight':<8} | {'Propeller':<30}"
+        f"{'Motor Name':<25} | {'KV':<5} | {'Weight':<8} | {'Propeller':<30}"
     )
     metric_header = format_metric_header()
     full_header = base_header + (f" | {metric_header}" * len(voltages))
@@ -64,7 +64,7 @@ def print_altitude_banner(altitude: float, req_thrust: float, voltages: List[flo
     print(f" HOVER SWEEP RESULTS | Altitude: {altitude:.0f}m | Target Thrust: {req_thrust:.0f}g")
     print(f"{'=' * n}")
 
-    group_labels = f"{'':<22} | {'':<5} | {'':<8} | {'':<30}"
+    group_labels = f"{'':<25} | {'':<5} | {'':<8} | {'':<30}"
     for voltage in voltages:
         group_labels += f" | {f'{voltage:.2f}V':^{METRIC_GROUP_WIDTH}}"
     print(group_labels)

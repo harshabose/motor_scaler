@@ -20,7 +20,7 @@ class RunResult:
 
     units: used_units
 
-    def convert_run_result(self, target_units: used_units) -> RunResult:
+    def convert_run_result(self, target_units: used_units) -> 'RunResult':
         return replace(self,
             voltage=self.voltage,
             altitude=self.altitude,

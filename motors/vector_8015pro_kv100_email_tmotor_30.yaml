@@ -1,0 +1,46 @@
+# ==============================================================================
+# MOTOR TEST DATASET
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# METADATA
+# input motor name, motor kv, propeller name and test altitude (default to zero).
+# [name, kv, propeller] will be used as unique hash key
+# ------------------------------------------------------------------------------
+
+metadata:
+  name: "VT 8015 - PRO EMAIL"               # Motor model / identification (All caps for consistency and key hash)
+  kv: 100                             # Motor KV
+  propeller: "T-MOTOR NS 3010"        # Propeller size/model used during test (All caps for consistency and key hash)
+  test_altitude_m: 0.0                # Baseline test altitude AMSL in meters (left blank as requested)
+  weight: 455                         # Bare motor weight in grams (left blank as requested)
+
+# ------------------------------------------------------------------------------
+# UNIT DEFINITIONS
+# declare the units used in the raw data block below.
+# ------------------------------------------------------------------------------
+units:
+  throttle: "%"       # Allowed: "%" (0-100) or "ratio" (0.0-1.0)
+  voltage: "V"        # Allowed: "V"
+  thrust: "g"         # Allowed: "g", "kg", "N"
+  torque: "N*m"       # Allowed: "N*m", "mN*m"
+  current: "A"        # Allowed: "A"
+  rpm: "rpm"          # Allowed: "rpm"
+  power: "W"          # Allowed: "W, kW"
+  efficiency: "g/W"   # Allowed: "g/W", "N/W"
+
+# ------------------------------------------------------------------------------
+# RAW TEST DATA
+# store values as column lists (comma separated). arrays should contain only numbers. size of each array should be same.
+# no empty arrays allowed (except for torque and efficiency)
+# ------------------------------------------------------------------------------
+data:
+  throttle: [ 30, 40, 50, 60, 70, 80, 90, 95, 100 ]
+  voltage: [ 50.45, 50.37, 50.25, 50.06, 49.84, 49.53, 49.19, 48.97, 48.75 ]
+  thrust: [ 878, 2036, 3451, 5201, 6785, 8598, 10111, 11125, 11963 ]
+  torque: [ ]          # Leave as [] if missing from manufacturer sheet
+  current: [ 1.26, 3.46, 7.12, 12.91, 19.62, 29.08, 39.43, 46.14, 52.89 ]
+  rpm: [ 1122, 1652, 2145, 2622, 3019, 3400, 3752, 3915, 4062 ]
+  power: [ 63.567, 174.2802, 357.78, 646.2746, 977.8608, 1440.3324, 1939.5617, 2259.4758, 2578.3875 ]
+  efficiency: [ ]      # Leave as [] if missing (thrust (g) / power (W))
+  min_r_square: 0.98

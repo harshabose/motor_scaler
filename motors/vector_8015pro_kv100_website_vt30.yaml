@@ -1,0 +1,27 @@
+metadata:
+  name: "VT 8015 - PRO WEBSITE"
+  kv: 100
+  propeller: "VT 3010 CFRP_FP"
+  test_altitude_m: 0.0
+  weight: 455
+
+units:
+  throttle: "%"
+  voltage: "V"
+  thrust: "g"
+  torque: "N*m"
+  current: "A"
+  rpm: "rpm"
+  power: "W"
+  efficiency: "g/W"
+
+data:
+  throttle: [30, 40, 50, 60, 70, 80, 90, 95]
+  voltage: [49.8, 49.6, 49.2, 48.9, 48.4, 47.9, 47.4, 47.1]
+  thrust: [1346, 2588, 4881, 6919, 8919, 10806, 12622, 13391]
+  torque: [0.62, 1.15, 2.06, 2.89, 3.67, 4.43, 5.1, 5.42]
+  current: [1.9, 4.7, 11.1, 19.1, 28.7, 40.1, 53.3, 59.0]
+  rpm: [1163, 1570, 2099, 2505, 2885, 3207, 3528, 3619]
+  power: [94.6, 233.1, 546.1, 934.0, 1389.1, 1920.8, 2526.4, 2778.9]
+  efficiency: [14.2, 11.1, 8.9, 7.4, 6.4, 5.6, 5.0, 4.8]
+  min_r_square: 0.98
