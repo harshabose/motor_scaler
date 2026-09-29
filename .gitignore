@@ -62,3 +62,10 @@ obj/
 target/
 .next/
 .nuxt/
+
+
+/xlsx/
+# ==========================================
+# APC propeller data (downloaded locally: python -m apc download)
+# ==========================================
+apc/data/
