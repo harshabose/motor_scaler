@@ -13,7 +13,6 @@ Thumbs.db
 # Common IDEs and Text Editors
 # ==========================================
 /.idea/
-/.idea/
 .vscode/
 *.suo
 *.ntvs*
@@ -62,3 +61,5 @@ obj/
 target/
 .next/
 .nuxt/
+apc/data
+xlsx
