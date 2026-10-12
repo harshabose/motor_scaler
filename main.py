@@ -1,10 +1,10 @@
-from parser import MotorParser, AllMotors
+from scaler import AllMotors, MotorLibrary
 from typing import List
 
 
 def main():
-    parser: MotorParser = MotorParser()
-    all_motors = parser.load_all()
+    library = MotorLibrary()
+    all_motors = library.as_dict()
     voltages = [50.4, 40.32]  # max voltage, critical voltage
     altitudes = [0, 1500, 5000]
     run_motors(all_motors, voltages, altitudes, 6666.0)

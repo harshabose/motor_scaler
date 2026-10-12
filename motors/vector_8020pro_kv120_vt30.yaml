@@ -2,7 +2,7 @@ metadata:
   name: "Vector 8020 PRO"
   kv: 120
   propeller: "VT 3010 CFRP_FP"
-  test_altitude_m: 0.0
+  test_altitude_m: 500.0
   weight: 565
 
 units:

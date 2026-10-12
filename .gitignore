@@ -65,3 +65,5 @@ apc/data
 xlsx
 
 outputs/
+
+__pycache__/
