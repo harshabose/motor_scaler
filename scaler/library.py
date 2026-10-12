@@ -1,28 +1,83 @@
-from data import Motor
-from data import (
-    used_units,
-    throttle_units,
-    voltage_units,
-    thrust_units,
-    torque_units,
-    current_units,
-    rpm_units,
-    power_units,
-    efficiency_units,
-    unit_default_convertor,
-)
+"""Motor lookup over the YAML files in motors/ (see standardised_motor_data_format.yaml)."""
+
+import re
 from pathlib import Path
-from typing import Union, Dict, Tuple
+from typing import Dict, List, Tuple, Union
+
 import yaml
 
-from data.data import prune_non_linear_points
+from .motor import Motor, prune_non_linear_points
+from .units import (
+    current_units,
+    efficiency_units,
+    power_units,
+    rpm_units,
+    throttle_units,
+    thrust_units,
+    torque_units,
+    unit_default_convertor,
+    used_units,
+    voltage_units,
+)
 
 type AllMotors = Dict[Tuple[str, int, str], Motor]
 
+DEFAULT_DIRECTORY = Path(__file__).resolve().parent.parent / "motors"
 
-class MotorParser:
-    def __init__(self, directory: Union[str, Path] = "./motors"):
-        self.directory = Path(directory)
+
+class AmbiguousMotorError(LookupError):
+    pass
+
+
+def normalise(name: str) -> str:
+    """'Xoar TA8015' / 'xoar_ta8015_kv100_30.yaml' -> lowercase alphanumerics only"""
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\.ya?ml$", "", name.strip().lower()))
+
+
+class MotorLibrary:
+    def __init__(self, directory: Union[str, Path, None] = None):
+        self.directory = Path(directory) if directory else DEFAULT_DIRECTORY
+        if not self.directory.exists():
+            raise FileNotFoundError(f"Motors directory not found: {self.directory.resolve()}")
+        self._files: Dict[str, Path] = {}
+        for path in sorted(list(self.directory.glob("*.yaml")) + list(self.directory.glob("*.yml"))):
+            self._files[normalise(path.stem)] = path
+        self._cache: Dict[str, Motor] = {}
+
+    def names(self) -> List[str]:
+        return [p.stem for p in self._files.values()]
+
+    def search(self, query: str) -> List[str]:
+        """File stems matching the query: exact match first, then prefix, then substring."""
+        q = normalise(query)
+        exact = [q] if q in self._files else []
+        prefix = [k for k in self._files if k.startswith(q) and k != q]
+        contains = [k for k in self._files if q in k and k not in prefix and k != q]
+        return [self._files[k].stem for k in exact + prefix + contains]
+
+    def get(self, name: str) -> Motor:
+        q = normalise(name)
+        if q not in self._files:
+            matches = self.search(name)
+            if not matches:
+                raise KeyError(f"No motor matching '{name}'")
+            if len(matches) > 1:
+                shown = ", ".join(matches[:12]) + (" ..." if len(matches) > 12 else "")
+                raise AmbiguousMotorError(f"'{name}' matches several motors: {shown}")
+            q = normalise(matches[0])
+        if q not in self._cache:
+            self._cache[q] = self.parse_file(self._files[q])
+        return self._cache[q]
+
+    def as_dict(self) -> AllMotors:
+        """every motor keyed by (name, kv, propeller), as used by main.py"""
+        registry: AllMotors = {}
+        for stem in self.names():
+            motor = self.get(stem)
+            if motor.key in registry:
+                raise KeyError(f"Duplicate motor key found: {motor.key} in file {stem}")
+            registry[motor.key] = motor
+        return registry
 
     @staticmethod
     def parse_file(file_path: Path) -> Motor:
@@ -111,30 +166,9 @@ class MotorParser:
             efficiency=efficiency,
             user_units=file_units,
             min_r_square=data.get("min_r_square", 0.99),
+            id=file_path.stem,
         )
 
         return prune_non_linear_points(
             motor, float(data.get("min_r_square", 0.99))
         )
-
-    def load_all(self) -> AllMotors:
-        """loads all YAML motor files from the directory into a registry dictionary."""
-        if not self.directory.exists():
-            raise FileNotFoundError(
-                f"Motors directory not found: {self.directory.resolve()}"
-            )
-
-        motors_registry: AllMotors = {}
-
-        yaml_files = list(self.directory.glob("*.yaml")) + list(
-            self.directory.glob("*.yml")
-        )
-        for path in yaml_files:
-            m = self.parse_file(path)
-            if m.key in motors_registry:
-                raise KeyError(
-                    f"Duplicate motor key found: {m.key} in file {path.name}"
-                )
-            motors_registry[m.key] = m
-
-        return motors_registry

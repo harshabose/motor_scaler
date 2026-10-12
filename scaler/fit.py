@@ -28,6 +28,12 @@ class LinearExtrapolation:
     def y(self, x: float) -> float:
         return self.statistics.slope * x + self.statistics.intercept
 
+    def x(self, y: float) -> float:
+        """inverse of y(): the x that gives this y"""
+        if self.statistics.slope == 0:
+            raise ValueError("slope is zero; fit cannot be inverted")
+        return (y - self.statistics.intercept) / self.statistics.slope
+
     @staticmethod
     def calc_r_square(x: List[float], y: List[float]) -> Statistics:
         n = len(x)

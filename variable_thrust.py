@@ -3,8 +3,7 @@ from typing import List
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator, AutoMinorLocator
 
-from data import Motor
-from parser import MotorParser
+from scaler import Motor, MotorLibrary
 
 
 def main():
@@ -18,8 +17,8 @@ def main():
     dif_payload = 500
     altitude = 5000
 
-    parser: MotorParser = MotorParser()
-    all_motors = parser.load_all()
+    library = MotorLibrary()
+    all_motors = library.as_dict()
     voltage_range = [50.4, 40.32]  # max voltage, critical voltage
     payload_range = list(range(min_payload, max_payload, dif_payload))
     thrust_range = [(empty_weight + payload) / n_motors for payload in payload_range]
