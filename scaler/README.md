@@ -2,7 +2,7 @@
 
 Scales manufacturer motor test data (`motors/*.yaml`, format in `standardised_motor_data_format.yaml`)
 to another voltage and altitude. Independent of `apc/`; only `misc/isa.py` is shared.
-`main.py` and `variable_thrust.py` are plain scripts built on this package.
+`../all_motors.py` and `variable_thrust.py` are plain scripts built on this package.
 
 Run everything from the project root:
 

@@ -1,6 +1,6 @@
 # APC propeller lookup
 
-Independent of the manufacturer-data scaling in `motors/`, `scaler/` and `main.py`.
+Independent of the manufacturer-data scaling in `motors/`, `scaler/` and `../all_motors.py`.
 Only `misc/isa.py` is imported (read-only) for air density.
 
 Data: APC's official performance archive (`PERFILES_WEB-202602.zipx`, `PER3_*.dat`, 443 air props,

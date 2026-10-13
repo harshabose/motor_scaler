@@ -70,7 +70,7 @@ class MotorLibrary:
         return self._cache[q]
 
     def as_dict(self) -> AllMotors:
-        """every motor keyed by (name, kv, propeller), as used by main.py"""
+        """every motor keyed by (name, kv, propeller), as used by all_motors.py"""
         registry: AllMotors = {}
         for stem in self.names():
             motor = self.get(stem)
